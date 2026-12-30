@@ -1,0 +1,12 @@
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-F_Cu.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-B_Cu.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-F_Paste.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-B_Paste.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-F_Silkscreen.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-B_Silkscreen.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-F_Mask.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-B_Mask.gbr'.
+Plotted to '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-Edge_Cuts.gbr'.
+Created Gerber job file '/Users/santh/Desktop/Circuit/Untitled/Untitled/Untitled-job.gbrjob'.
+Info: Done.
+Info: Done.

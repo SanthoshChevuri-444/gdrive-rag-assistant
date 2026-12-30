@@ -1,0 +1,30 @@
+# Backend
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+
+# Google Drive integration
+google-api-python-client
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+
+# Document processing
+pymupdf
+python-docx
+
+# Embeddings and vector search
+sentence-transformers
+faiss-cpu
+numpy
+
+# LLM communication
+httpx
+
+# Reliability
+tenacity
+
+# Testing
+pytest
