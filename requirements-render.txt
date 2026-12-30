@@ -1,0 +1,24 @@
+# Lightweight production dependencies for Render Free (512MB RAM)
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+
+# Google Drive integration
+google-api-python-client
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+
+# Document processing
+pymupdf
+python-docx
+
+# Vector search (uses hf_api embeddings to avoid PyTorch RAM overhead)
+faiss-cpu
+numpy
+
+# HTTP client (LLM + Embeddings API)
+httpx
+tenacity

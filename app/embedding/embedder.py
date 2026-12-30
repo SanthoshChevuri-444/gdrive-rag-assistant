@@ -1,10 +1,7 @@
-
+import httpx
 import numpy as np
 
-from sentence_transformers import SentenceTransformer
-
 from app.config import settings
-
 
 # Keep one model instance for the entire application.
 # Loading the model for every request would be inefficient.
@@ -13,14 +10,13 @@ _embedding_model = None
 
 def get_embedding_model():
     """
-    Loads the embedding model only when it is first needed.
-
-    Subsequent calls reuse the already-loaded model.
+    Loads the SentenceTransformer model lazily only when EMBEDDING_PROVIDER='local'.
     """
 
     global _embedding_model
 
     if _embedding_model is None:
+        from sentence_transformers import SentenceTransformer
 
         _embedding_model = SentenceTransformer(
             settings.EMBEDDING_MODEL
@@ -29,12 +25,52 @@ def get_embedding_model():
     return _embedding_model
 
 
+def _generate_hf_api_embeddings(texts: list[str]) -> np.ndarray:
+    """
+    Generates normalized 384-dim embeddings via Hugging Face Inference API
+    so cloud deployments (e.g. Render 512MB) do not need PyTorch installed.
+    """
+
+    if not settings.HF_TOKEN:
+        raise RuntimeError(
+            "HF_TOKEN is required when EMBEDDING_PROVIDER='hf_api'."
+        )
+
+    url = (
+        f"https://router.huggingface.co/hf-inference/models/"
+        f"{settings.EMBEDDING_MODEL}/pipeline/feature-extraction"
+    )
+    headers = {
+        "Authorization": f"Bearer {settings.HF_TOKEN}",
+        "Content-Type": "application/json",
+    }
+
+    all_vectors = []
+    batch_size = 32
+    with httpx.Client(timeout=60.0) as client:
+        for i in range(0, len(texts), batch_size):
+            batch = texts[i : i + batch_size]
+            response = client.post(
+                url,
+                headers=headers,
+                json={"inputs": batch, "options": {"wait_for_model": True}},
+            )
+            response.raise_for_status()
+            arr = np.asarray(response.json(), dtype=np.float32)
+            # Some endpoints return token-level embeddings (batch, tokens, dim); mean-pool if 3D.
+            if arr.ndim == 3:
+                arr = arr.mean(axis=1)
+            all_vectors.append(arr)
+
+    embeddings = np.vstack(all_vectors).astype(np.float32)
+    norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
+    norms = np.where(norms == 0, 1.0, norms)
+    return (embeddings / norms).astype(np.float32)
+
+
 def generate_embeddings(texts):
     """
-    Converts a list of text chunks into numerical vectors.
-
-    Each text receives a 384-dimensional embedding
-    when using all-MiniLM-L6-v2.
+    Converts a list of text chunks into normalized numerical vectors.
     """
 
     if not isinstance(texts, list):
@@ -43,11 +79,10 @@ def generate_embeddings(texts):
     if not texts:
         return np.empty(
             (0, 384),
-            dtype=np.float32
+            dtype=np.float32,
         )
 
     for text in texts:
-
         if not isinstance(text, str):
             raise TypeError(
                 "Every item in the input list must be a string."
@@ -58,6 +93,9 @@ def generate_embeddings(texts):
                 "Empty text cannot be converted into an embedding."
             )
 
+    if settings.EMBEDDING_PROVIDER.lower() == "hf_api":
+        return _generate_hf_api_embeddings(texts)
+
     model = get_embedding_model()
 
     embeddings = model.encode(
@@ -65,12 +103,12 @@ def generate_embeddings(texts):
         batch_size=32,
         show_progress_bar=False,
         convert_to_numpy=True,
-        normalize_embeddings=True
+        normalize_embeddings=True,
     )
 
     return np.asarray(
         embeddings,
-        dtype=np.float32
+        dtype=np.float32,
     )
 
 
@@ -79,6 +117,8 @@ def get_embedding_dimension():
     Returns the number of dimensions produced by the model.
     """
 
-    model = get_embedding_model()
+    if settings.EMBEDDING_PROVIDER.lower() == "hf_api":
+        return 384
 
+    model = get_embedding_model()
     return model.get_sentence_embedding_dimension()

@@ -25,9 +25,11 @@ class Settings(BaseSettings):
     LLM_API_KEY: str = ""
 
     # Embedding settings
+    EMBEDDING_PROVIDER: str = "local"  # "local" (SentenceTransformers) or "hf_api" (lightweight for Render)
     EMBEDDING_MODEL: str = (
         "sentence-transformers/all-MiniLM-L6-v2"
     )
+    HF_TOKEN: str = ""
 
     # Storage settings
     VECTOR_DB_PATH: str = "data/faiss_index/index.faiss"

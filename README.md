@@ -126,6 +126,7 @@ docker compose up --build
      - `GOOGLE_REDIRECT_URI` = `https://<your-render-api>.onrender.com/auth/callback`
      - `FRONTEND_URL` = `https://<your-vercel-app>.vercel.app`
      - `LLM_PROVIDER` = `openai_compatible`, `LLM_BASE_URL` = `https://api.groq.com/openai/v1`, `LLM_MODEL` = `llama-3.1-8b-instant`, `LLM_API_KEY` = `<your-groq-or-openai-key>`
+     - `EMBEDDING_PROVIDER` = `hf_api`, `HF_TOKEN` = `<your-huggingface-read-token>`
 3. **Frontend on Vercel ([frontend/vercel.json](frontend/vercel.json))**:
    - In Vercel, import the same GitHub repository and set **Root Directory** to `frontend`.
    - Framework Preset: **Vite** (`npm run build`, output `dist`).
@@ -143,6 +144,7 @@ docker compose up --build
      - `GOOGLE_REDIRECT_URI` = `https://<your-render-api>.onrender.com/auth/callback`
      - `FRONTEND_URL` = `https://<your-vercel-app>.vercel.app`
      - `LLM_PROVIDER` = `openai_compatible`, `LLM_BASE_URL` = `https://api.groq.com/openai/v1`, `LLM_MODEL` = `llama-3.1-8b-instant`, `LLM_API_KEY` = `<your-groq-or-openai-key>`
+     - `EMBEDDING_PROVIDER` = `hf_api`, `HF_TOKEN` = `<your-huggingface-read-token>`
 3. **Frontend on Vercel ([frontend/vercel.json](frontend/vercel.json))**:
    - In Vercel, import the same GitHub repository and set **Root Directory** to `frontend`.
    - Framework Preset: **Vite** (`npm run build`, output `dist`).
