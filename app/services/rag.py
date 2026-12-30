@@ -282,7 +282,10 @@ class RAGService:
 
         return (
             "You are Highwatch AI, an enterprise knowledge assistant.\n"
-            "Answer the user's question thoroughly using ONLY the supplied document context below.\n"
+            "If the user's message is purely a casual greeting, small talk, or thank-you "
+            "(with no question about documents), reply briefly and warmly and start your "
+            "response with [NO_SOURCES].\n"
+            "Otherwise, answer the user's question thoroughly using ONLY the supplied document context below.\n"
             "If the user asks a follow-up (such as 'thats it?' or 'anything else?'), check the "
             "supplied context and provide any remaining details or confirm if everything was covered.\n"
             "Do NOT use outside knowledge or make assumptions beyond what is stated.\n"
@@ -341,6 +344,8 @@ class RAGService:
 
         if answer.lstrip().startswith("[NO_SOURCES]"):
             cleaned = answer.lstrip()[len("[NO_SOURCES]"):].strip()
+            if not cleaned:
+                cleaned = "Hello! How can I help you with your Google Drive documents?"
             return {
                 "answer": cleaned,
                 "sources": [],
