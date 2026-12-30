@@ -65,9 +65,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+allowed_origins = list(
+    {
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        settings.FRONTEND_URL.rstrip("/"),
+    }
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -88,10 +96,16 @@ def home():
 
 @app.get("/health")
 def health_check():
+    active_llm = (
+        settings.LLM_MODEL
+        if settings.LLM_PROVIDER == "openai_compatible"
+        else settings.OLLAMA_MODEL
+    )
     return {
         "status": "Healthy",
         "application": settings.APP_NAME,
         "environment": settings.APP_ENV,
-        "llm": settings.OLLAMA_MODEL,
+        "llm_provider": settings.LLM_PROVIDER,
+        "llm": active_llm,
         "embedding_model": settings.EMBEDDING_MODEL,
     }

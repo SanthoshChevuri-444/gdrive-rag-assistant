@@ -116,6 +116,40 @@ Ensure Ollama is running on your host (`ollama serve`), then start both services
 docker compose up --build
 ```
 
+### Deploying Backend on Render & Frontend on Vercel
+
+1. **Push to GitHub** (with `data/` and `.env` untracked).
+2. **Backend on Render ([render.yaml](render.yaml))**:
+   - In Render, click **New + -> Blueprint** (or **Web Service** using `Dockerfile`) and select your repository.
+   - Set these environment variables on `highwatch-ai-api`:
+     - `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET`
+     - `GOOGLE_REDIRECT_URI` = `https://<your-render-api>.onrender.com/auth/callback`
+     - `FRONTEND_URL` = `https://<your-vercel-app>.vercel.app`
+     - `LLM_PROVIDER` = `openai_compatible`, `LLM_BASE_URL` = `https://api.groq.com/openai/v1`, `LLM_MODEL` = `llama-3.1-8b-instant`, `LLM_API_KEY` = `<your-groq-or-openai-key>`
+3. **Frontend on Vercel ([frontend/vercel.json](frontend/vercel.json))**:
+   - In Vercel, import the same GitHub repository and set **Root Directory** to `frontend`.
+   - Framework Preset: **Vite** (`npm run build`, output `dist`).
+   - Add environment variable: `VITE_API_BASE_URL` = `https://<your-render-api>.onrender.com`.
+4. **Google Cloud Console**:
+   - Add `https://<your-render-api>.onrender.com/auth/callback` to **Authorized redirect URIs**.
+
+### Deploying Backend on Render & Frontend on Vercel
+
+1. **Push to GitHub** (with `data/` and `.env` untracked).
+2. **Backend on Render ([render.yaml](render.yaml))**:
+   - In Render, click **New + -> Blueprint** (or **Web Service** using `Dockerfile`) and select your repository.
+   - Set these environment variables on `highwatch-ai-api`:
+     - `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET`
+     - `GOOGLE_REDIRECT_URI` = `https://<your-render-api>.onrender.com/auth/callback`
+     - `FRONTEND_URL` = `https://<your-vercel-app>.vercel.app`
+     - `LLM_PROVIDER` = `openai_compatible`, `LLM_BASE_URL` = `https://api.groq.com/openai/v1`, `LLM_MODEL` = `llama-3.1-8b-instant`, `LLM_API_KEY` = `<your-groq-or-openai-key>`
+3. **Frontend on Vercel ([frontend/vercel.json](frontend/vercel.json))**:
+   - In Vercel, import the same GitHub repository and set **Root Directory** to `frontend`.
+   - Framework Preset: **Vite** (`npm run build`, output `dist`).
+   - Add environment variable: `VITE_API_BASE_URL` = `https://<your-render-api>.onrender.com`.
+4. **Google Cloud Console**:
+   - Add `https://<your-render-api>.onrender.com/auth/callback` to **Authorized redirect URIs**.
+
 ## API Endpoints
 
 | Method | Endpoint | Purpose |

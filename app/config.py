@@ -17,8 +17,12 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "http://localhost:5173"
 
     # LLM settings
+    LLM_PROVIDER: str = "ollama"  # "ollama" or "openai_compatible" (Groq, OpenAI, OpenRouter)
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3.2:3b"
+    LLM_BASE_URL: str = "https://api.groq.com/openai/v1"
+    LLM_MODEL: str = "llama-3.1-8b-instant"
+    LLM_API_KEY: str = ""
 
     # Embedding settings
     EMBEDDING_MODEL: str = (
