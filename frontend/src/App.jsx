@@ -11,6 +11,7 @@ import Settings from "./pages/Settings";
 
 function App() {
   const location = useLocation();
+  const isProd = import.meta.env.PROD;
 
   const pageTitles = {
     "/": "Dashboard",
@@ -29,7 +30,7 @@ function App() {
           <span>Workspace / {pageTitles[location.pathname] || "Page"}</span>
           <div className="topbar-status">
             <span className="status-dot"></span>
-            Development environment
+            {isProd ? "Production environment" : "Development environment"}
           </div>
         </div>
 

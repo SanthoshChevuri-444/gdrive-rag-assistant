@@ -38,6 +38,10 @@ const navigation = [
 ];
 
 function Sidebar() {
+  const apiUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+  const isLocal =
+    apiUrl.includes("localhost") || apiUrl.includes("127.0.0.1");
+
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -77,7 +81,7 @@ function Sidebar() {
         <div className="system-indicator">
           <span className="status-dot"></span>
           <span>AI Platform</span>
-          <span className="online-label">LOCAL</span>
+          <span className="online-label">{isLocal ? "LOCAL" : "CLOUD"}</span>
         </div>
         <p>Highwatch AI · v1.0</p>
       </div>
