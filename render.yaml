@@ -11,9 +11,7 @@ services:
       - key: DEBUG
         value: "false"
       - key: EMBEDDING_PROVIDER
-        value: hf_api
-      - key: HF_TOKEN
-        sync: false
+        value: fastembed
       - key: LLM_PROVIDER
         value: openai_compatible
       - key: LLM_BASE_URL

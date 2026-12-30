@@ -6,6 +6,7 @@ from app.config import settings
 # Keep one model instance for the entire application.
 # Loading the model for every request would be inefficient.
 _embedding_model = None
+_fastembed_model = None
 
 
 def get_embedding_model():
@@ -23,6 +24,32 @@ def get_embedding_model():
         )
 
     return _embedding_model
+
+
+def get_fastembed_model():
+    """
+    Loads a lightweight 384-dim ONNX embedding model via fastembed
+    (no PyTorch required, fits in Render 512MB RAM).
+    """
+
+    global _fastembed_model
+
+    if _fastembed_model is None:
+        from fastembed import TextEmbedding
+
+        _fastembed_model = TextEmbedding(
+            model_name="BAAI/bge-small-en-v1.5"
+        )
+
+    return _fastembed_model
+
+
+def _generate_fastembed_embeddings(texts: list[str]) -> np.ndarray:
+    model = get_fastembed_model()
+    embeddings = np.asarray(list(model.embed(texts)), dtype=np.float32)
+    norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
+    norms = np.where(norms == 0, 1.0, norms)
+    return (embeddings / norms).astype(np.float32)
 
 
 def _generate_hf_api_embeddings(texts: list[str]) -> np.ndarray:
@@ -93,7 +120,10 @@ def generate_embeddings(texts):
                 "Empty text cannot be converted into an embedding."
             )
 
-    if settings.EMBEDDING_PROVIDER.lower() == "hf_api":
+    provider = settings.EMBEDDING_PROVIDER.lower()
+    if provider == "fastembed":
+        return _generate_fastembed_embeddings(texts)
+    if provider == "hf_api":
         return _generate_hf_api_embeddings(texts)
 
     model = get_embedding_model()
@@ -117,7 +147,7 @@ def get_embedding_dimension():
     Returns the number of dimensions produced by the model.
     """
 
-    if settings.EMBEDDING_PROVIDER.lower() == "hf_api":
+    if settings.EMBEDDING_PROVIDER.lower() in {"hf_api", "fastembed"}:
         return 384
 
     model = get_embedding_model()

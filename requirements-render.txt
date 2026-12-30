@@ -15,10 +15,11 @@ google-auth-httplib2
 pymupdf
 python-docx
 
-# Vector search (uses hf_api embeddings to avoid PyTorch RAM overhead)
+# Vector search & lightweight ONNX embeddings (no PyTorch)
+fastembed
 faiss-cpu
 numpy
 
-# HTTP client (LLM + Embeddings API)
+# HTTP client (LLM API)
 httpx
 tenacity
