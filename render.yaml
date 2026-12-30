@@ -2,6 +2,7 @@ services:
   - type: web
     name: highwatch-ai-api
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
