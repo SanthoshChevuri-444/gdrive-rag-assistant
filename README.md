@@ -2,6 +2,10 @@
 
 Highwatch AI is a local-first Retrieval-Augmented Generation (RAG) platform that connects to Google Drive, incrementally synchronizes PDF, Google Docs (exported as DOCX), and TXT documents, indexes them into FAISS + SQLite, and answers user questions grounded in those documents using a local Ollama LLM (`llama3.2:3b`).
 
+## Demo Video
+
+- [Watch the Highwatch AI Demo Video](https://drive.google.com/file/d/1ShILG87cHN6yDd6W0vGV99kDs9JmqcIJ/view?usp=sharing)
+
 ## Architecture
 
 ```
